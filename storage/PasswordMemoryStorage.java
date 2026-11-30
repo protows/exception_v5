@@ -32,6 +32,7 @@ public class PasswordMemoryStorage implements IPasswordStorage {
             throw new IOException("Произошла внезапная ошибка");
         }
         passwords.put(user, password);
+        System.out.println("password " + passwords);
     }
 
     @Override
@@ -48,6 +49,7 @@ public class PasswordMemoryStorage implements IPasswordStorage {
     @Override
     public void close() {
         if (wasOpened) {
+            wasOpened = false;
             System.out.println("close action");
         }
     }

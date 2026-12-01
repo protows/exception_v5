@@ -18,7 +18,6 @@ import exception.v4.validators.IValidator;
 import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
-
 import exception.v4.validators.NameValidator;
 import  exception.v4.exceptions.ValidateNameException;
 import  exception.v4.exceptions.ValidatePasswordException;
@@ -95,6 +94,10 @@ public class Start {
             final String name = scanner.nextLine();
             checkValidatorRules(nameValidators, name);
             final String password = storage.get(name);
+            if (password == null) {
+                System.out.println("Пользователь " + name + " не найден");
+                return;
+            } 
             System.out.println(String.format("Пароль пользователя %s = %s", name, password));
         } catch (ValidateException e) {
             System.out.println("Ошибка валидации: " + e.getMessage());

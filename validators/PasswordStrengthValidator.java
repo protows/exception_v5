@@ -23,7 +23,7 @@ public class PasswordStrengthValidator implements IValidator {
 
     @Override
     public void validate(final String password) throws ValidateException {
-        if (!hasLetter(password) || !hasNumber(password)) {
+        if (!hasLetter(password) || !hasNumber(password) || password==null) {
             throw new ValidatePasswordException("Пароль должен содержать буквы и цифры", password);
         }
     }

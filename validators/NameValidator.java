@@ -8,6 +8,8 @@ public class NameValidator implements IValidator{
     public void validate(String value) throws ValidateException{
         if(value==null || value.isEmpty()){
             throw new ValidateNameException("Ошибка валидации имени", value);
+        }else if(value.isBlank()){
+            throw new ValidateNameException("Ошибка - не может быть пустым", value);
         }
     }
 }

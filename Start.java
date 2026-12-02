@@ -72,9 +72,9 @@ public class Start {
             checkValidatorRules(passwordValidators, password);
             storage.store(name, password);
         } catch(ValidateNameException e){
-            System.out.println(e.getDetailMessage());
+            System.out.println("проблема с именем " + e.getDetailMessage());
         }catch(ValidatePasswordException e){
-            System.out.println(e.getDetailMessage());
+            System.out.println("проблема с паролем " +  e.getDetailMessage());
         }catch (ValidateException e) {
             System.out.println("Ошибка валидации: " + e.getMessage());
         } catch (IOException e) {
@@ -99,7 +99,9 @@ public class Start {
                 return;
             } 
             System.out.println(String.format("Пароль пользователя %s = %s", name, password));
-        } catch (ValidateException e) {
+        }catch (ValidateNameException e) {
+            System.out.println("Ошибка имени: " + e.getDetailMessage());
+        }  catch (ValidateException e) {
             System.out.println("Ошибка валидации: " + e.getMessage());
         } catch (IOException e) {
             System.out.println("Ошибка работы с хранилищем: " + e.getMessage());
